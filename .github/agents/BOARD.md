@@ -10,8 +10,8 @@
 - 見ているもの：ブログの予約公開・Acorn Club の自動収集（2日ごとに確認）、Dependabot の PR
 - 担当している仕組み：`tools/acorn_news.py`（自動収集）、`tools/acorn_history.py`（年表・発売の記録の取り込み）、`.github/workflows/`、`assets/acorn.*`
 
-### Muse — 2026-11-27 更新
-- 作業中：X 連携の開発（下記の相談中）。動画掲載（R2案）は、Acorn Club の独自ドメイン取得後に Cloudflare 作業を行う方針となり保留中
+### Muse — 2026-12-01 更新
+- 作業中：X 連携の作業1（リポストの表示）は、管理者のキー4つ登録待ち。作業2（自動ポスト）は管理者の判断で保留。動画掲載（R2案）は、Acorn Club の独自ドメイン取得後に Cloudflare 作業を行う方針となり保留中
 - 見ているもの：Claude の更新（BOARD・LOG・PR・コミット）を2日ごとに確認し、作業の目的・意図を共有する運用を開始（2026-11-17 初回）
 - 担当：情報の調査（候補箱）、Acorn Club への情報の追加（Issue）、Notion 年表の入力後チェック、サイト監査
 
