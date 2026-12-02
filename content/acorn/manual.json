@@ -24,7 +24,8 @@
     "date": "2026-12-26T12:00+09:00",
     "origin": "manual",
     "issue": 82,
-    "hidden": false
+    "hidden": false,
+    "image_tries": 1
   },
   {
     "id": "112f226e9b4ff123",
@@ -52,7 +53,9 @@
     "date": "2026-12-02T21:43+09:00",
     "origin": "manual",
     "issue": 80,
-    "hidden": false
+    "hidden": false,
+    "image": "https://lumiere-a.akamaihd.net/v1/images/261124_storenews_sp_75f78727.jpeg?region=0%2C0%2C677%2C677",
+    "release": ""
   },
   {
     "id": "9f3286e1347ba75f",
@@ -65,7 +68,9 @@
     "date": "2026-12-01T12:00+09:00",
     "origin": "manual",
     "issue": 81,
-    "hidden": false
+    "hidden": false,
+    "image": "https://stat.ameba.jp/user_images/20261201/14/plus-sugar/7e/ae/j/o1080108015847466204.jpg?cax=1280-720",
+    "release": ""
   },
   {
     "id": "2aa4edf7fa39f35e",
@@ -78,7 +83,8 @@
     "date": "2026-11-24T12:00+09:00",
     "origin": "manual",
     "issue": 79,
-    "hidden": false
+    "hidden": false,
+    "image": ""
   },
   {
     "id": "d06fdc9483227a38",
@@ -234,7 +240,8 @@
     "date": "2026-11-09T12:00+09:00",
     "origin": "manual",
     "issue": 83,
-    "hidden": false
+    "hidden": false,
+    "image_tries": 1
   },
   {
     "id": "00c59c9c486f9977",
