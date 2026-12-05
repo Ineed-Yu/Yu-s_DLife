@@ -122,7 +122,9 @@
     "official": false,
     "date": "2026-08-18T14:00+09:00",
     "origin": "auto",
-    "image_tries": 1
+    "image_tries": 1,
+    "image": "https://s.eximg.jp/exnews/feed/Nijimen/54/Nijimen_0000000000630888/Nijimen_0000000000630888_1.jpg",
+    "release": "2026-08-22"
   },
   {
     "id": "870d0dc59794fb5f",
