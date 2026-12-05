@@ -355,13 +355,19 @@
       "official": false,
       "date": "2026-08-21T14:30+09:00",
       "origin": "auto",
-      "others": 1,
+      "others": 2,
       "dupes": [
         {
           "title": "「ディズニー×アベイル」ミニー・デイジー・クラリス勢ぞろい♪さがら刺しゅうポーチや収納ボックスが8月22日発売",
           "url": "https://nijimen.kusuguru.co.jp/topics/630888",
           "source": "にじめん",
           "date": "2026-08-18T16:00+09:00"
+        },
+        {
+          "title": "「ディズニー×アベイル」ミニー・デイジー・クラリス勢ぞろい♪ ...",
+          "url": "https://www.excite.co.jp/news/article/Nijimen_0000000000630888/",
+          "source": "Excite エキサイト",
+          "date": "2026-08-18T14:00+09:00"
         }
       ]
     },
@@ -3110,6 +3116,18 @@
       "origin": "auto",
       "image": "https://mezzomiki.jp/wp-content/uploads/2014/08/2014-08-01-19.35.10.jpg",
       "release": "2014-08-01"
+    },
+    {
+      "id": "b017f18188faaf24",
+      "title": "ディズニーシーの夏、ミニー・デイジー・クラリスらが大暴れ ...",
+      "url": "https://mdpr.jp/disney/detail/1391784",
+      "source": "モデルプレス",
+      "lang": "ja",
+      "category": "other",
+      "official": false,
+      "date": "2014-07-29T12:00+09:00",
+      "origin": "auto",
+      "image": "https://img-mdpr.freetls.fastly.net/article/eJKS/nm/eJKSQxvAuRFczizAjzQ0OnbMUkqNAksnlsPZqkkTLPQ.jpg?width=700&disable=upscale&format=auto&quality=80"
     },
     {
       "id": "706cf59505489daa",
