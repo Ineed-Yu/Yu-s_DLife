@@ -24,6 +24,19 @@
       "origin": "manual"
     },
     {
+      "id": "eb1df7dff165d75e",
+      "title": "おもちゃ箱のようなカラフルデザイン！セガプライズ PASTEL DECORA",
+      "url": "https://dtimes.jp/post-1428640/",
+      "source": "Dtimes",
+      "lang": "ja",
+      "category": "prize",
+      "official": false,
+      "date": "2026-12-15T09:20+09:00",
+      "origin": "auto",
+      "image": "https://dtimes.jp/wp-content/uploads/2026/10/dtimes-engine-7c173f87de7994d9ad489cc2de8953d2-20261025-7584f2.jpg",
+      "release": "2026-12-11"
+    },
+    {
       "id": "69913cc49b4e074c",
       "title": "クリスマスデーパレード2026にクラリス登場",
       "url": "https://www.resortsgal.com/blog/disney-parks-magical-christmas-day-parade-2026/",
@@ -32,7 +45,8 @@
       "category": "parade",
       "official": false,
       "date": "2026-12-12T12:00+09:00",
-      "origin": "manual"
+      "origin": "manual",
+      "image": "https://www.resortsgal.com/wp-content/uploads/disney-world-christmas-day-parade-2026-cover.jpg"
     },
     {
       "id": "112f226e9b4ff123",
@@ -80,7 +94,8 @@
       "category": "pin",
       "official": false,
       "date": "2026-12-04T12:00+09:00",
-      "origin": "manual"
+      "origin": "manual",
+      "image": "https://r2-media.wdwnt.com/2026/12/WDW-MK-MVMCP-merhc-available-all-day.jpg"
     },
     {
       "id": "4db0f7b3ebd16806",
