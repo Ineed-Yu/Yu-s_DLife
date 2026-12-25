@@ -60,6 +60,17 @@
       "origin": "auto"
     },
     {
+      "id": "4db0f7b3ebd16806",
+      "title": "12月発売のキャンディぬいぐるみにクラリス",
+      "url": "https://www.disney.co.jp/store/news/new/202612_comingsoon",
+      "source": "disney.co.jp",
+      "lang": "ja",
+      "category": "other",
+      "official": false,
+      "date": "2026-12-15T12:00+09:00",
+      "origin": "manual"
+    },
+    {
       "id": "eb1df7dff165d75e",
       "title": "おもちゃ箱のようなカラフルデザイン！セガプライズ PASTEL DECORA",
       "url": "https://dtimes.jp/post-1428640/",
@@ -132,18 +143,6 @@
       "date": "2026-12-04T12:00+09:00",
       "origin": "manual",
       "image": "https://r2-media.wdwnt.com/2026/12/WDW-MK-MVMCP-merhc-available-all-day.jpg"
-    },
-    {
-      "id": "4db0f7b3ebd16806",
-      "title": "12月発売のキャンディぬいぐるみにクラリス",
-      "url": "https://www.disney.co.jp/store/news/new/202612_comingsoon",
-      "source": "disney.co.jp",
-      "lang": "ja",
-      "category": "other",
-      "official": false,
-      "date": "2026-12-02T21:43+09:00",
-      "origin": "manual",
-      "image": "https://lumiere-a.akamaihd.net/v1/images/261124_storenews_sp_75f78727.jpeg?region=0%2C0%2C677%2C677"
     },
     {
       "id": "9f3286e1347ba75f",
