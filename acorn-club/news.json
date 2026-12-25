@@ -32,7 +32,8 @@
       "category": "parade",
       "official": false,
       "date": "2026-12-23T12:00+09:00",
-      "origin": "manual"
+      "origin": "manual",
+      "image": "https://r2-media.wdwnt.com/2026/12/mickey_christmas_parade.png"
     },
     {
       "id": "d5042598408e8b58",
@@ -79,7 +80,9 @@
       "category": "other",
       "official": false,
       "date": "2026-12-15T12:00+09:00",
-      "origin": "manual"
+      "origin": "manual",
+      "image": "https://lumiere-a.akamaihd.net/v1/images/261124_storenews_sp_75f78727.jpeg?region=0%2C0%2C677%2C677",
+      "release": "2027-01-01"
     },
     {
       "id": "eb1df7dff165d75e",
