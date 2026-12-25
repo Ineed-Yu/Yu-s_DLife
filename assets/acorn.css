@@ -393,6 +393,7 @@ html.acorn-intro .club {
 }
 .filter-row[hidden],
 .filter-year[hidden],
+.releases.playbill[hidden],
 .history[hidden],
 .timeline[hidden] {
     display: none;
@@ -948,4 +949,9 @@ html.acorn-intro-soft .curtain {
     .release {
         grid-template-columns: 1fr;
     }
+}
+
+/* 年表の大分類（全て／作品／パーク／グッズ） */
+.history-tabs {
+    margin: 0 0 16px;
 }

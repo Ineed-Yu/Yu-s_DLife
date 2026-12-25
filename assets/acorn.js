@@ -54,7 +54,10 @@
         parade: { ja: 'パレード', en: 'Parades', fr: 'Parades', zh: '巡游' },
         event: { ja: '特別イベント', en: 'Special events', fr: 'Événements spéciaux', zh: '特别活动' },
         work: { ja: '作品', en: 'Works', fr: 'Œuvres', zh: '作品' },
-        view_history: { ja: 'クラリス年表', en: 'Clarice timeline', fr: 'Chronologie de Clarice', zh: '克拉丽丝年表' },
+        view_history: { ja: '年表', en: 'Timeline', fr: 'Chronologie', zh: '年表' },
+        park: { ja: 'パーク', en: 'Parks', fr: 'Parcs', zh: '乐园' },
+        historyAll: { ja: '全て', en: 'All', fr: 'Tout', zh: '全部' },
+        historyTabs: { ja: '年表の分類', en: 'Timeline sections', fr: 'Sections de la chronologie', zh: '年表分类' },
         profile: { ja: 'プロフィール', en: 'Profile', fr: 'Profil', zh: '简介' },
         source: { ja: '出典', en: 'Source', fr: 'Source', zh: '出处' },
         music: { ja: '音楽を聴く', en: 'Listen to the music', fr: 'Écouter la musique', zh: '听音乐' },
@@ -150,6 +153,8 @@
     let historyFailed = false;
     let historyPark = 'all';
     let historyKind = 'all';   // 年表の種類（Notion の「内容区分」＋作品）
+    let historyTab = 'all';    // 年表の大分類：all（全て）／work（作品）／park（パーク）／goods（グッズ）
+    const HISTORY_TABS = ['all', 'work', 'park', 'goods'];
     const HISTORY_KINDS = ['work', 'show', 'parade', 'greeting', 'event', 'other'];
     const viewOf = item => (APPEAR.includes(item.category) ? 'appear' : MISC.includes(item.category) ? 'misc' : 'goods');
     const state = { view: 'goods', category: 'all', year: 'all', limit: 40 };
@@ -466,7 +471,7 @@
         };
         toggle('history', !isHistory);
         toggle('timeline', isHistory);
-        toggle('filter-park', !isHistory || !chron || !chron.entries.length);
+        toggle('filter-park', !isHistory || !chron || historyTab !== 'park' || !chron.entries.some(e => e.park !== 'film'));
         if (isHistory) {
             toggle('filter-category', true);
             toggle('filter-year', true);
@@ -533,7 +538,7 @@
         }
         // パークの絞り込み（登録があるパークだけ）
         const select = document.getElementById('park-select');
-        const parks = PARKS.filter(k => chron.entries.some(e => e.park === k));
+        const parks = PARKS.filter(k => k !== 'film' && chron.entries.some(e => e.park === k));
         if (historyPark !== 'all' && !parks.includes(historyPark)) historyPark = 'all';
         if (select) {
             select.replaceChildren();
@@ -546,7 +551,7 @@
         }
         // 種類の絞り込み（登録がある種類だけ）
         const kindSelect = document.getElementById('kind-select');
-        const kinds = HISTORY_KINDS.filter(k => chron.entries.some(e => e.kind === k));
+        const kinds = HISTORY_KINDS.filter(k => k !== 'work' && chron.entries.some(e => e.kind === k && e.park !== 'film'));
         if (historyKind !== 'all' && !kinds.includes(historyKind)) historyKind = 'all';
         if (kindSelect) {
             kindSelect.replaceChildren();
@@ -557,10 +562,34 @@
             });
             kindSelect.value = historyKind;
         }
+        // 大分類のタブ（全て／作品／パーク／グッズ）
+        const tabs = document.getElementById('history-tabs');
+        if (tabs) {
+            tabs.replaceChildren();
+            tabs.setAttribute('aria-label', t('historyTabs'));
+            HISTORY_TABS.forEach(k => {
+                const b = el('button', 'filter-chip', t(k === 'all' ? 'historyAll' : k));
+                b.type = 'button';
+                b.setAttribute('aria-pressed', String(historyTab === k));
+                b.addEventListener('click', () => { historyTab = k; render(); });
+                tabs.appendChild(b);
+            });
+        }
+        // グッズ：Notion「クラリスグッズ発売情報」（releases.json）を年表の形にする
+        const goods = (releases || []).map(r => ({
+            date: r.date, title: r.name, park: 'goods', kind: 'goods', note: r.note, source: r.source,
+            place: [r.brand, r.country ? `${t('firstSold')}：${t('region_' + r.country)}` : ''].filter(Boolean).join('｜'),
+        }));
+        const pick = {
+            all: () => chron.entries.concat(goods),
+            work: () => chron.entries.filter(e => e.park === 'film'),
+            park: () => chron.entries.filter(e => e.park !== 'film')
+                .filter(e => historyPark === 'all' || e.park === historyPark)
+                .filter(e => historyKind === 'all' || e.kind === historyKind),
+            goods: () => goods,
+        };
         // 年表（古い順。西暦ごとに見出し）
-        const shown = chron.entries
-            .filter(e => historyPark === 'all' || e.park === historyPark)
-            .filter(e => historyKind === 'all' || e.kind === historyKind)
+        const shown = pick[historyTab]()
             .sort((a, b) => String(a.date).localeCompare(String(b.date)));
         list.replaceChildren();
         let year = '';
@@ -583,7 +612,8 @@
             }
             if (when) head.appendChild(el('span', 'playbill-date', when));
             head.appendChild(el('span', 'playbill-kind', t(e.kind)));
-            head.appendChild(el('span', 'history-park', t('park_' + e.park) + (loc(e.place) ? `｜${loc(e.place)}` : '')));
+            const where = e.park === 'goods' ? loc(e.place) : t('park_' + e.park) + (loc(e.place) ? `｜${loc(e.place)}` : '');
+            if (where) head.appendChild(el('span', 'history-park', where));
             card.appendChild(head);
             card.appendChild(el('span', 'playbill-title', loc(e.title)));
             if (loc(e.edition)) card.appendChild(el('span', 'history-edition', loc(e.edition)));
@@ -678,7 +708,7 @@
                 releases = (Array.isArray(json.items) ? json.items : [])
                     .filter(r => r && r.name && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)))
                     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-                renderReleases();
+                render();
             })
             .catch(() => { releases = []; });
     }
