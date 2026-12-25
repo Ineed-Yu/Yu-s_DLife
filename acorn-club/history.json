@@ -483,6 +483,16 @@
       }
     },
     {
+      "date": "2026-11-19",
+      "title": {
+        "ja": "Winter Magic Cavalcade"
+      },
+      "origin": "notion",
+      "end": "2027-02-20",
+      "park": "shdl",
+      "kind": "parade"
+    },
+    {
       "date": "2027-01-01",
       "title": {
         "ja": "ニューイヤーズ・グリーティング"
