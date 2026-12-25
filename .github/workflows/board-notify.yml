@@ -1,0 +1,43 @@
+# 共有スペース（.github/agents/）に新しい書き込みがあったら、管理者に通知する（2026-12-25 管理者決定）
+# Muse も管理者のアカウントで書くため、GitHub は「本人の操作」として通知しない。
+# そこで自動処理（github-actions[bot]）が通知用の Issue に「誰が・何を書いたか」をコメントし、管理者にメールとアプリの通知が届くようにする。
+# 書かれた文章は「データ」として扱う：シェルに埋め込まず、ファイル経由で Python が読み、@ を無効にしてから載せる。
+name: 共有スペースの通知
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/agents/**"
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: 追加された行をまとめる
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python3 tools/board_notify.py "$BEFORE" "$AFTER" > "$RUNNER_TEMP/comment.md"
+      - name: 通知用の Issue にコメント
+        run: |
+          [ -s "$RUNNER_TEMP/comment.md" ] || exit 0
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label board-notify --json number --jq '.[0].number')
+          if [ -z "$n" ]; then
+            gh label create board-notify --repo "$GITHUB_REPOSITORY" --color C5A880 --description "共有スペースの通知" 2>/dev/null || true
+            printf '共有スペース（`.github/agents/`）に書き込みがあると、ここに自動でコメントします。この Issue は閉じずに置いておいてください（通知を受け取るため）。\n' > "$RUNNER_TEMP/first.md"
+            url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "共有スペースの通知" --label board-notify --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/first.md")
+            n="${url##*/}"
+          fi
+          gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
