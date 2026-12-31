@@ -1,14 +1,14 @@
 {
   "windows": {
-    "gnews-ja": 92,
-    "gnews-en": 92,
-    "gnews-zh-hk": 92,
-    "gnews-ja-appear": 92,
-    "gnews-en-appear": 92,
-    "gnews-ja-goods": 92,
-    "gnews-ja-trio": 92,
-    "gnews-ja-tdr": 92,
-    "gnews-en-merch": 92
+    "gnews-ja": 93,
+    "gnews-en": 93,
+    "gnews-zh-hk": 93,
+    "gnews-ja-appear": 93,
+    "gnews-en-appear": 93,
+    "gnews-ja-goods": 93,
+    "gnews-ja-trio": 93,
+    "gnews-ja-tdr": 93,
+    "gnews-en-merch": 93
   },
   "pages": {
     "tdrexplorer": "done",
